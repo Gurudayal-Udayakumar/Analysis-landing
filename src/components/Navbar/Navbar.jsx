@@ -57,9 +57,9 @@ export default function Navbar() {
           </a>
         </nav>
 
-        <a href="#enroll" className="quantum-btn-primary navbar-cta-desktop">
+        {/* <a href="#enroll" className="quantum-btn-primary navbar-cta-desktop">
           Enroll Now
-        </a>
+        </a> */}
 
         <button
           className={`navbar-hamburger ${mobileOpen ? 'hamburger-active' : ''}`}

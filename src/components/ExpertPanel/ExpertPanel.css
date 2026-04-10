@@ -1,137 +1,224 @@
-/* ========== EXPERT PANEL ========== */
+/* =========================================
+   EXPERT PANEL — Solid Tech Edition
+   ========================================= */
+
 .expert-section {
   padding: var(--section-padding);
-  background: var(--bg-surface);
+  background: var(--bg-deep); /* Solid #0F172A */
   text-align: center;
-  overflow: hidden;
 }
 
 .expert-heading {
   margin-bottom: 48px;
 }
 
-/* Horizontal scroll wrapper */
-.expert-scroll-wrapper {
+.expert-heading .accent-rose {
+  color: #EC4899; /* Impact Text: Rose */
+}
+
+/* =========================================
+   PARENT CONTAINER: No Clipping Rules
+   ========================================= */
+.expert-container-main {
   width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  padding: 0 24px 20px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--bg-elevated) transparent;
+  /* Minimum vertical padding of 120px+ so scale(1.15) never cuts off */
+  padding: 140px 0;
+  /* overflow: visible allows the scaled center item to peek outside boundary constraints if needed */
+  overflow: visible; 
 }
 
-.expert-scroll-wrapper::-webkit-scrollbar {
-  height: 6px;
+/* Swiper Wrapper must also allow visible overflow vertically */
+.expert-swiper-wrapper {
+  width: 100%;
+  overflow: visible !important;
 }
 
-.expert-scroll-wrapper::-webkit-scrollbar-track {
-  background: transparent;
+/* We must clip horizontally to prevent page scroll overflow */
+.expert-section {
+  overflow-x: hidden;
 }
 
-.expert-scroll-wrapper::-webkit-scrollbar-thumb {
-  background: var(--bg-elevated);
-  border-radius: 3px;
-}
+/* =========================================
+   HIERARCHICAL SCALING SYSTEM
+   ========================================= */
 
-.expert-scroll-track {
+/* ==== TIER 3: OUTER LEFT/RIGHT ==== */
+/* Base class applied to all Swiper slides. 
+   Transform, Opacity, Z-Index, and Transitions are mathematically 
+   calculated by JS for continuous wave scaling. */
+.expert-slide-item {
+  width: 320px;
+  height: auto;
   display: flex;
-  gap: 20px;
-  width: max-content;
-  padding: 0 calc((100vw - 1200px) / 2);
+  justify-content: center;
 }
 
-/* Card */
-.expert-card {
-  width: 280px;
-  min-width: 280px;
-  background: var(--bg-deep);
-  border: 1px solid var(--border-subtle);
+/* ==== TIER 2: IMMEDIATE LEFT/RIGHT ==== */
+/* Let JS handle all scaling and opacity natively */
+
+/* ==== TIER 1: ACTIVE CENTER ==== */
+/* Let JS handle scaling. CSS only applies border styling and typography below. */
+
+/* =========================================
+   SOLID TECH CARDS
+   ========================================= */
+
+/* Default Card State (Applies to Tier 2 & Tier 3) */
+.expert-card-solid {
+  width: 100%;
+  height: 520px;
+  background: #0F172A; /* Solid Deep Slate */
+  border: 1px solid #94A3B8; /* Muted Grey Border */
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
   text-align: left;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* STRICT: No transparency, glassmorphism, or box-shadows */
 }
 
-.expert-card:hover {
-  border-color: var(--accent-indigo);
-  transform: translateY(-6px);
+/* Tier 1 Active Card Overrides */
+.expert-card-active {
+  border: 2px solid #6366F1; /* Solid Indigo 2px Border */
+  /* Purposefully omitting box-shadow to enforce flat tech aesthetic */
 }
 
-.expert-avatar-wrapper {
+/* Top Accent Header block */
+.expert-card-header {
+  height: 0px; /* Hidden by default in Tier 2/3 */
   width: 100%;
-  height: 200px;
-  overflow: hidden;
-  background: var(--bg-elevated);
+  background: #6366F1;
+  transition: height 0.6s ease;
+  flex-shrink: 0;
 }
 
-.expert-avatar {
+.expert-card-active .expert-card-header {
+  height: 8px; /* Appears only on Active Center Card */
+}
+
+/* =========================================
+   CARD CONTENTS
+   ========================================= */
+
+.expert-avatar-box {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #1E293B; /* Slightly lighter solid box for avatar */
+  flex-shrink: 0;
+  border-bottom: 1px solid #94A3B8; /* Separator for flat aesthetic */
+}
+
+.expert-card-active .expert-avatar-box {
+  border-bottom: 1px solid #6366F1; /* matches active border */
+}
+
+.expert-avatar-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-smooth);
+  object-fit: contain;   /* ✅ changed from cover → contain */
+  object-position: center; /* ✅ keeps image centered */
+  transition: transform 0.6s ease;
+  background: #1E293B; /* optional: fills empty space nicely */
 }
-
-.expert-card:hover .expert-avatar {
+/* Simple hover interaction */
+.expert-card-solid:hover .expert-avatar-img {
   transform: scale(1.05);
 }
 
-.expert-info {
-  padding: 20px;
+.expert-card-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-.expert-name {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-heading);
-  margin-bottom: 4px;
-}
-
-.expert-role {
-  font-size: 0.8rem;
+/* Default Typography: Inactive Names (Grey, Plus Jakarta Sans) */
+.expert-name-text {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
   font-weight: 600;
-  color: var(--accent-indigo);
-  display: block;
-  margin-bottom: 10px;
+  color: #94A3B8;
+  margin-bottom: 6px;
+  transition: all 0.6s ease;
 }
 
-.expert-bio {
-  font-size: 0.82rem;
-  color: var(--text-body);
-  line-height: 1.5;
+/* Active Typography: Center Name (Indigo, Syne) */
+.expert-card-active .expert-name-text {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #6366F1;
+}
+
+.expert-role-text {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94A3B8; /* Grey Body Text */
+  display: block;
   margin-bottom: 14px;
-  /* Truncate to 3 lines */
+}
+
+.expert-bio-text {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: #F1F5F9; /* Using standard text for legibility over pure Grey */
+  line-height: 1.6;
+  margin-bottom: 16px;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  flex: 1;
 }
 
-.expert-skills {
+.expert-skills-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+  margin-top: auto;
 }
 
-.expert-skill-tag {
-  padding: 4px 10px;
-  background: var(--bg-surface);
+.expert-skill-pill {
+  padding: 4px 12px;
+  background: transparent;
   border-radius: 100px;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
+  color: #94A3B8;
+  border: 1px solid #94A3B8;
+  transition: all 0.6s ease;
+}
+
+/* Pop of color for the active card's pills */
+.expert-card-active .expert-skill-pill {
+  border-color: rgba(236, 72, 153, 0.4); /* Subtle Rose border to match Impact requested color */
+  color: #F1F5F9;
 }
 
 /* ===== MOBILE ===== */
 @media (max-width: 768px) {
-  .expert-scroll-track {
-    padding: 0 16px;
+  .expert-container-main {
+    padding: 60px 0;
+  }
+  
+  .expert-slide-item {
+    width: 280px;
+    transform: scale(0.85); /* Slightly larger baseline for mobile legibility */
+  }
+  
+  .expert-slide-item.swiper-slide-prev,
+  .expert-slide-item.swiper-slide-next {
+    transform: scale(0.95);
+  }
+  
+  .expert-slide-item.swiper-slide-active {
+    transform: scale(1.05); /* Max scale for mobile center */
   }
 
-  .expert-card {
-    width: 250px;
-    min-width: 250px;
+  .expert-card-solid {
+    height: 500px;
   }
 }

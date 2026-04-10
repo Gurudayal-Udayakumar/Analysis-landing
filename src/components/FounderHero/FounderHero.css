@@ -7,9 +7,21 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 72px;
+  padding-top: 90px;   /* ✅ FIX: moves "Weekend Training..." down */
   background: var(--bg-deep);
   overflow: hidden;
+}
+
+/* ========== MAIN CONTAINER ========== */
+.fh-container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding-top: 110px;  /* (kept safe spacing) */
+  padding-bottom: 140px;
 }
 
 /* ========== PARTICLES ========== */
@@ -50,18 +62,6 @@
   background: rgba(236, 72, 153, 0.08);
   bottom: 10%;
   left: -5%;
-}
-
-/* ========== MAIN CONTAINER ========== */
-.fh-container {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
-  padding-top: 100px;
-  padding-bottom: 140px;
 }
 
 /* ========== LEFT CONTENT ========== */
@@ -148,12 +148,15 @@
   font-weight: 700;
 }
 
-/* CTA Group */
+/* ========== CTA FIX (Start Journey button) ========== */
 .fh-cta-group {
   display: flex;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
+
+  margin-top: 20px;    /* ✅ adds space above button */
+  margin-bottom: 60px; /* ✅ prevents overlap with next section */
 }
 
 .fh-btn {
@@ -438,5 +441,19 @@
 
   .fh-gradient-orb {
     display: none;
+  }
+}
+@media (max-width: 768px) {
+  .founder-hero {
+    padding-top: 95px;  /* ✅ mobile safe spacing */
+  }
+
+  .fh-container {
+    padding-top: 60px;
+    padding-bottom: 80px;
+  }
+
+  .fh-cta-group {
+    margin-bottom: 40px; /* ✅ prevents overlap on mobile */
   }
 }

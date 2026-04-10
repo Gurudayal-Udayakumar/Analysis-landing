@@ -55,55 +55,55 @@ export default function FounderHero() {
         delay: 0.2,
       })
 
-      /* 2. Badge slides down */
-      .from(badgeRef.current, {
-        y: -30,
-        opacity: 0,
-        duration: 0.6,
-      }, '-=0.5')
+        /* 2. Badge slides down */
+        .from(badgeRef.current, {
+          y: -30,
+          opacity: 0,
+          duration: 0.6,
+        }, '-=0.5')
 
-      /* 3. Content text staggers in */
-      .from('.fh-title-line', {
-        y: 80,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
-      }, '-=0.3')
+        /* 3. Content text staggers in */
+        .from('.fh-title-line', {
+          y: 80,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.12,
+        }, '-=0.3')
 
-      .from('.fh-subtitle', {
-        y: 40,
-        opacity: 0,
-        duration: 0.7,
-      }, '-=0.3')
+        .from('.fh-subtitle', {
+          y: 40,
+          opacity: 0,
+          duration: 0.7,
+        }, '-=0.3')
 
-      .from('.fh-tagline', {
-        y: 30,
-        opacity: 0,
-        duration: 0.6,
-      }, '-=0.2')
+        .from('.fh-tagline', {
+          y: 30,
+          opacity: 0,
+          duration: 0.6,
+        }, '-=0.2')
 
-      /* 4. CTA buttons appear */
-      .from('.fh-cta-group > *', {
-        y: 25,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.1,
-      }, '-=0.2')
+        /* 4. CTA buttons appear */
+        .from('.fh-cta-group > *', {
+          y: 25,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.1,
+        }, '-=0.2')
 
-      /* 5. Stats counter bar slides up */
-      .from(statsRef.current, {
-        y: 60,
-        opacity: 0,
-        duration: 0.8,
-      }, '-=0.2')
+        /* 5. Stats counter bar slides up */
+        .from(statsRef.current, {
+          y: 60,
+          opacity: 0,
+          duration: 0.8,
+        }, '-=0.2')
 
-      /* 6. Individual stat items stagger */
-      .from('.fh-stat-item', {
-        y: 20,
-        opacity: 0,
-        duration: 0.4,
-        stagger: 0.1,
-      }, '-=0.4')
+        /* 6. Individual stat items stagger */
+        .from('.fh-stat-item', {
+          y: 20,
+          opacity: 0,
+          duration: 0.4,
+          stagger: 0.1,
+        }, '-=0.4')
 
       /* Continuous float for image frame */
       gsap.to(imageRef.current, {
@@ -180,7 +180,7 @@ export default function FounderHero() {
           <div className="fh-cta-group">
             <a href="#enroll" className="quantum-btn-primary fh-btn">
               Start Your Journey
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
             </a>
             <a href="#syllabus" className="quantum-btn-outline fh-btn">
               Explore Syllabus
@@ -196,7 +196,7 @@ export default function FounderHero() {
           <div className="fh-image-frame" ref={imageRef}>
             {/* === SWAP THIS SRC WITH THE REAL FOUNDER IMAGE === */}
             <img
-              src="https://placehold.co/500x600/0F172A/6366F1?text=Founder+Image"
+              src="/assets/founder.jpg"
               alt="Subramani — Chief Data Scientist, Analytics Avenue"
               className="fh-image"
             />
